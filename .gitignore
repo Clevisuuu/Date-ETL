@@ -1,6 +1,17 @@
-.env
-.venv                    
+# Configurações e caminhos locais
 paths.py
-.vscode
-settings.json
+.env
+
+# Dados e planilhas financeiras
 *.csv
+*.xlsx
+diretorio_csv/
+
+# Ambientes virtuais e cache do Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Configurações locais do editor
+.vscode/
