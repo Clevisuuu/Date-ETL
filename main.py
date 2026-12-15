@@ -1,22 +1,13 @@
-import os
-
-from dotenv import load_dotenv
-
 from limpar_arquivo import limpar_arquivo
+from paths import ARQUIVO_LIMPO, ARQUIVO_SUJO
 
 
 def main() -> None:
-    load_dotenv()
-    arquivo_sujo = os.getenv("ARQUIVO_SUJO")
-    arquivo_limpo = os.getenv("ARQUIVO_LIMPO")
-
-    limpar_arquivo(arquivo_sujo, arquivo_limpo)
-
-    if not arquivo_sujo or not arquivo_limpo:
-        raise ValueError("Os caminhos dos arquivos não foram encontrados nas variáveis de ambiente.")
+    if not ARQUIVO_SUJO.exists():
+        raise ValueError("O arquivo para a conversão não foi encontrado. Verifique se o caminho do arquivo está correto.")
 
     print("Iniciando tratamento do arquivo...")
-    limpar_arquivo(arquivo_sujo, arquivo_limpo)
+    limpar_arquivo(ARQUIVO_SUJO, ARQUIVO_LIMPO)
     print("Arquivo tratado com sucesso!")
 
 if __name__ == "__main__":

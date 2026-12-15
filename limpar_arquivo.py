@@ -1,13 +1,5 @@
-import os
-
 import pandas as pd
-from dotenv import load_dotenv
 
-load_dotenv()
-arquivo_sujo = os.getenv("ARQUIVO_SUJO")
-arquivo_limpo = os.getenv("ARQUIVO_LIMPO")
-
-df = pd.read_csv(arquivo_sujo, sep=";")
 
 def limpar_arquivo(arquivo_sujo: str, arquivo_limpo: str) -> None:
         df = pd.read_csv(arquivo_sujo, sep=";")
