@@ -1,0 +1,5 @@
+.env
+paths.py
+.vscode
+settings.json
+*.csv
